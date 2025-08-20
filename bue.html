@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For BUE CHELLO ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(to right, #ffdde1, #ee9ca7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      color: #fff;
+      max-width: 600px;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 2.8em;
+      margin-bottom: 20px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .quote-box {
+      font-size: 1.5em;
+      margin-top: 20px;
+      min-height: 100px;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .controls {
+      margin-top: 30px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 1em;
+      border: none;
+      border-radius: 30px;
+      background-color: #fff;
+      color: #e91e63;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 0 10px;
+      transition: transform 0.3s;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(45deg);
+      animation: float 6s linear infinite;
+    }
+
+    .heart::before, .heart::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: -10px; top: 0; }
+
+    @keyframes float {
+      0% {
+        bottom: -10%;
+        left: calc(100% * var(--i));
+        opacity: 0;
+      }
+      50% { opacity: 1; }
+      100% {
+        bottom: 110%;
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>BUE CHELLO, will you be mine forever? 💍</h1>
+    <div class="quote-box" id="quoteBox">Click next to begin... 💖</div>
+    <div class="controls">
+      <button onclick="prevQuote()">Previous</button>
+      <button onclick="nextQuote()">Next</button>
+      <button onclick="celebrate()">🎉 Surprise</button>
+    </div>
+  </div>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop autoplay muted>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <!-- Heart Animation -->
+  <script>
+    for (let i = 0; i < 20; i++) {
+      let heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = `${Math.random() * 100}%`;
+      heart.style.setProperty('--i', Math.random());
+      heart.style.animationDuration = `${Math.random() * 4 + 3}s`;
+      document.body.appendChild(heart);
+    }
+  </script>
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+  <!-- Logic -->
+  <script>
+    const quotes = [
+      "I love you more with each passing day. 💞",
+      "You are the sunshine that lights my world. ☀️",
+      "With you, every moment feels magical. ✨",
+      "Forever isn’t long enough with you. ♾️",
+      "You're not just my love, you're my best friend too. 👩‍❤️‍👨",
+      "Your smile is my favorite thing. 😍",
+      "Even in silence, our hearts speak volumes. ❤️",
+      "You are my today and all of my tomorrows. 💫",
+      "You make my heart do somersaults. 🥰",
+      "I’m lucky I found you. You’re my everything. 💐"
+    ];
+
+    let current = -1;
+    const quoteBox = document.getElementById('quoteBox');
+    const bgMusic = document.getElementById('bgMusic');
+
+    function showQuote(index) {
+      quoteBox.style.opacity = 0;
+      setTimeout(() => {
+        quoteBox.textContent = quotes[index];
+        quoteBox.style.opacity = 1;
+      }, 500);
+    }
+
+    function nextQuote() {
+      current = (current + 1) % quotes.length;
+      showQuote(current);
+    }
+
+    function prevQuote() {
+      current = (current - 1 + quotes.length) % quotes.length;
+      showQuote(current);
+    }
+
+    function celebrate() {
+      confetti({
+        particleCount: 200,
+        spread: 120,
+        origin: { y: 0.6 }
+      });
+      bgMusic.muted = false; // unmute music
+      bgMusic.play();
+    }
+  </script>
+</body>
+</html>
